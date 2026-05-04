@@ -6,6 +6,7 @@ use App\Models\Cart;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\OrderTracking;
+use App\Models\User;
 use App\Models\UserNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -91,6 +92,16 @@ class OrderController extends Controller
             'type'    => 'order',
             'link'    => "/orders/{$order->order_number}",
         ]);
+
+        User::where('type', 'admin')->get()->each(function (User $admin) use ($order, $total) {
+            UserNotification::create([
+                'user_id' => $admin->id,
+                'title'   => 'New Customer Order',
+                'message' => "Order #{$order->order_number} was placed. Total: â‚±" . number_format($total, 2),
+                'type'    => 'order',
+                'link'    => "/admin/orders?search={$order->order_number}",
+            ]);
+        });
 
         // Clear cart
         $cart->items()->delete();

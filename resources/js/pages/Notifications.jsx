@@ -31,7 +31,7 @@ export default function Notifications() {
 
     const markAllRead = async () => {
         try {
-            await api.put('/notifications/read-all');
+            await api.put('/notifications/mark-all-read');
             setNotifications(ns => ns.map(n => ({ ...n, is_read: true })));
             toast.success('All notifications marked as read');
         } catch { toast.error('Failed to update notifications'); }

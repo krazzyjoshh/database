@@ -5,6 +5,8 @@ import api from '../lib/axios';
 import ProductCard from '../components/UI/ProductCard';
 import LoadingSpinner from '../components/UI/LoadingSpinner';
 
+const HERO_HEADPHONES_PHOTO = 'https://commons.wikimedia.org/wiki/Special:FilePath/Music%20Headphones%20%28Unsplash%29.jpg?width=900';
+
 export default function Home() {
     const [featured, setFeatured] = useState([]);
     const [categories, setCategories] = useState([]);
@@ -66,8 +68,12 @@ export default function Home() {
                             </div>
                         </div>
                         <div className="relative hidden lg:flex items-center justify-center">
-                            <div className="w-96 h-96 bg-gradient-to-br from-black/5 to-black/5 rounded-full flex items-center justify-center">
-                                <div className="text-[180px] animate-pulse-slow">🎧</div>
+                            <div
+                                role="img"
+                                aria-label="Premium headphones"
+                                style={{ backgroundImage: `url(${HERO_HEADPHONES_PHOTO})` }}
+                                className="w-96 h-96 rounded-full flex items-center justify-center bg-gray-100 bg-cover bg-center text-transparent overflow-hidden shadow-2xl shadow-black/10"
+                            >
                             </div>
                             <div className="absolute -top-8 -right-8 glass rounded-2xl p-4 shadow-xl">
                                 <div className="flex items-center gap-3">

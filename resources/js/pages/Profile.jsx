@@ -51,16 +51,17 @@ export default function Profile() {
         const file = e.target.files?.[0];
         if (!file) return;
         const formData = new FormData();
-        formData.append('avatar', file);
+        formData.append('profile_picture', file);
         setAvatarLoading(true);
         try {
             const { data } = await api.post('/avatar', formData, { headers: { 'Content-Type': 'multipart/form-data' } });
             updateUser(data.user);
             toast.success('Profile picture updated!');
-        } catch {
-            toast.error('Failed to upload photo');
+        } catch (err) {
+            toast.error(err?.response?.data?.message ?? 'Failed to upload photo');
         } finally {
             setAvatarLoading(false);
+            e.target.value = '';
         }
     };
 

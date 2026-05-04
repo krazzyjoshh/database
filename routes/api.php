@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\NotificationController;
@@ -46,4 +47,22 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/notifications/{id}/read', [NotificationController::class, 'markRead']);
     Route::put('/notifications/mark-all-read', [NotificationController::class, 'markAllRead']);
     Route::delete('/notifications/{id}', [NotificationController::class, 'destroy']);
+
+    // Admin
+    Route::prefix('admin')->group(function () {
+        Route::get('/dashboard', [AdminController::class, 'dashboard']);
+        Route::get('/products', [AdminController::class, 'products']);
+        Route::post('/products', [AdminController::class, 'storeProduct']);
+        Route::post('/products/{product}', [AdminController::class, 'updateProduct']);
+        Route::get('/categories', [AdminController::class, 'categories']);
+        Route::post('/categories', [AdminController::class, 'storeCategory']);
+        Route::put('/categories/{category}', [AdminController::class, 'updateCategory']);
+        Route::get('/orders', [AdminController::class, 'orders']);
+        Route::get('/orders/{order}', [AdminController::class, 'showOrder']);
+        Route::put('/orders/{order}', [AdminController::class, 'updateOrder']);
+        Route::get('/users', [AdminController::class, 'users']);
+        Route::get('/messages', [AdminController::class, 'messages']);
+        Route::post('/messages', [AdminController::class, 'sendMessage']);
+        Route::get('/notifications', [AdminController::class, 'notifications']);
+    });
 });

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Music, Instagram, Twitter, Facebook, Youtube, Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 
 export default function Footer() {
     return (
@@ -9,22 +9,12 @@ export default function Footer() {
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
                     {/* Brand */}
                     <div className="md:col-span-1">
-                        <Link to="/" className="flex items-center gap-2 mb-4">
-                            <div className="w-9 h-9 rounded-xl bg-black flex items-center justify-center">
-                                <Music size={18} className="text-gray-900" />
-                            </div>
+                        <Link to="/" className="flex items-center mb-4">
                             <span className="text-xl font-bold text-gray-900">Music<span className="gradient-text">Zone</span></span>
                         </Link>
                         <p className="text-gray-500 text-sm leading-relaxed mb-6">
                             Premium electronics and audio gear. Studio-grade sound, designed for every beat. Cash on delivery across the Philippines.
                         </p>
-                        <div className="flex items-center gap-3">
-                            {[Instagram, Twitter, Facebook, Youtube].map((Icon, i) => (
-                                <a key={i} href="#" className="w-9 h-9 rounded-lg bg-black/5 flex items-center justify-center text-gray-400 hover:text-black hover:bg-black/10 transition-colors">
-                                    <Icon size={16} />
-                                </a>
-                            ))}
-                        </div>
                     </div>
 
                     {/* Quick Links */}
@@ -61,7 +51,7 @@ export default function Footer() {
                             </div>
                             <div className="flex items-center gap-3 text-gray-500 text-sm">
                                 <MapPin size={14} className="text-black shrink-0" />
-                                Makati City, Metro Manila, PH
+                                Brgy. Manapa, Buenavista, Agusan del Norte
                             </div>
                         </div>
                         <div className="mt-6 p-4 bg-black/10 border border-black/20 rounded-xl">
@@ -71,8 +61,7 @@ export default function Footer() {
                     </div>
                 </div>
 
-                <div className="mt-12 pt-6 border-t border-black/10 flex flex-col md:flex-row items-center justify-between gap-4">
-                    <div className="text-gray-600 text-sm">© 2026 MusicZone · All rights reserved.</div>
+                <div className="mt-12 pt-6 border-t border-black/10 flex items-center justify-center">
                     <div className="flex items-center gap-6">
                         <a href="#" className="text-gray-600 hover:text-gray-400 text-sm transition-colors">Privacy Policy</a>
                         <a href="#" className="text-gray-600 hover:text-gray-400 text-sm transition-colors">Terms of Service</a>

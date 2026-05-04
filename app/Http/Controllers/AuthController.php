@@ -159,6 +159,7 @@ class AuthController extends Controller
         return response()->json([
             'message'         => 'Avatar uploaded',
             'profile_picture' => $path,
+            'user'            => $user->fresh(),
             'url'             => asset('storage/' . $path),
         ]);
     }

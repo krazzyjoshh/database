@@ -5,6 +5,7 @@ import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from './contexts/AuthContext';
 import { CartProvider } from './contexts/CartContext';
 import Layout from './components/Layout/Layout';
+import AdminLayout from './components/Layout/AdminLayout';
 import Home from './pages/Home';
 import Products from './pages/Products';
 import ProductDetail from './pages/ProductDetail';
@@ -19,6 +20,14 @@ import Profile from './pages/Profile';
 import Settings from './pages/Settings';
 import Notifications from './pages/Notifications';
 import ProtectedRoute from './components/ProtectedRoute';
+import AdminProtectedRoute from './components/AdminProtectedRoute';
+import AdminDashboard from './pages/admin/AdminDashboard';
+import AdminOrders from './pages/admin/AdminOrders';
+import AdminProducts from './pages/admin/AdminProducts';
+import AdminCategories from './pages/admin/AdminCategories';
+import AdminUsers from './pages/admin/AdminUsers';
+import AdminMessages from './pages/admin/AdminMessages';
+import AdminSettings from './pages/admin/AdminSettings';
 import '../css/app.css';
 
 function App() {
@@ -36,9 +45,9 @@ function App() {
                     <Routes>
                         <Route path="/" element={<Layout />}>
                             <Route index element={<Home />} />
-                            <Route path="products" element={<Products />} />
-                            <Route path="products/:slug" element={<ProductDetail />} />
-                            <Route path="categories" element={<Categories />} />
+                            <Route path="products" element={<ProtectedRoute><Products /></ProtectedRoute>} />
+                            <Route path="products/:slug" element={<ProtectedRoute><ProductDetail /></ProtectedRoute>} />
+                            <Route path="categories" element={<ProtectedRoute><Categories /></ProtectedRoute>} />
                             <Route path="login" element={<Login />} />
                             <Route path="register" element={<Register />} />
                             <Route path="cart" element={<ProtectedRoute><Cart /></ProtectedRoute>} />
@@ -48,6 +57,16 @@ function App() {
                             <Route path="profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
                             <Route path="settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
                             <Route path="notifications" element={<ProtectedRoute><Notifications /></ProtectedRoute>} />
+                        </Route>
+                        <Route path="/admin" element={<AdminProtectedRoute><AdminLayout /></AdminProtectedRoute>}>
+                            <Route index element={<Navigate to="/admin/dashboard" replace />} />
+                            <Route path="dashboard" element={<AdminDashboard />} />
+                            <Route path="orders" element={<AdminOrders />} />
+                            <Route path="products" element={<AdminProducts />} />
+                            <Route path="categories" element={<AdminCategories />} />
+                            <Route path="users" element={<AdminUsers />} />
+                            <Route path="messages" element={<AdminMessages />} />
+                            <Route path="settings" element={<AdminSettings />} />
                         </Route>
                     </Routes>
                 </CartProvider>

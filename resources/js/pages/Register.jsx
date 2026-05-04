@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Music, User, Mail, Lock, Eye, EyeOff, Phone, MapPin, Calendar, ChevronDown, ArrowRight, Upload } from 'lucide-react';
+import { User, Mail, Lock, Eye, EyeOff, Phone, MapPin, Calendar, ChevronDown, ArrowRight } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import toast from 'react-hot-toast';
 
@@ -74,17 +74,14 @@ export default function Register() {
     );
 
     return (
-        <div className="min-h-screen flex items-center justify-center px-4 pt-16 pb-12">
-            <div className="w-full max-w-lg">
-                <div className="text-center mb-8">
-                    <Link to="/" className="inline-flex items-center gap-2 mb-6">
-                        <div className="w-10 h-10 rounded-xl bg-black flex items-center justify-center glow">
-                            <Music size={22} className="text-gray-900" />
-                        </div>
-                        <span className="text-2xl font-bold text-gray-900">Music<span className="gradient-text">Zone</span></span>
+        <div className="min-h-screen flex items-center justify-center px-4 py-12">
+            <div className="w-full max-w-xl">
+                <div className="text-center mb-10">
+                    <Link to="/" className="inline-flex items-center mb-6">
+                        <span className="text-4xl font-black text-gray-900">Music<span className="gradient-text">Zone</span></span>
                     </Link>
-                    <h1 className="text-3xl font-bold text-gray-900 mb-2">Create Account</h1>
-                    <p className="text-gray-400">Join MusicZone today</p>
+                    <h1 className="text-4xl font-bold text-gray-900 mb-3">Create Account</h1>
+                    <p className="text-gray-400 text-lg">Join MusicZone today</p>
                 </div>
 
                 {/* Steps */}
@@ -100,7 +97,7 @@ export default function Register() {
                     ))}
                 </div>
 
-                <form onSubmit={handleSubmit} className="glass rounded-3xl p-8 space-y-5">
+                <form onSubmit={handleSubmit} className="glass rounded-3xl p-10 space-y-6 [&_input]:py-4 [&_input]:text-base [&_select]:py-4 [&_select]:text-base">
                     {step === 1 ? (
                         <>
                             <div className="grid grid-cols-3 gap-3">
